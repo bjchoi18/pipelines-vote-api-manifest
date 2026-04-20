@@ -1,0 +1,1 @@
+# pipelines-vote-api-manifest
