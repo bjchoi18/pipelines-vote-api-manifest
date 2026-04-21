@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pipelines-vote-api
+  namespace: pipelines-tutorial
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      deployment: pipelines-vote-api
+  template:
+    metadata:
+      labels:
+        deployment: pipelines-vote-api
+    spec:
+      containers:
+      - name: pipelines-vote-api
+        image: image-registry.openshift-image-registry.svc:5000/pipelines-tutorial/pipelines-vote-api:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9000

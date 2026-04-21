@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pipelines-vote-api
+  namespace: pipelines-tutorial
+spec:
+  selector:
+    deployment: pipelines-vote-api
+  ports:
+  - protocol: TCP
+    port: 9000
+    targetPort: 9000
